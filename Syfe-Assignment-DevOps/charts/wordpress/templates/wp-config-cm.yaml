@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wp-config-cm
+data:
+  wp-config.php: |
+    <?php
+    define( 'DB_NAME', getenv('WORDPRESS_DB_NAME') ?: 'wordpress' );
+    define( 'DB_USER', getenv('WORDPRESS_DB_USER') ?: 'wpuser' );
+    define( 'DB_PASSWORD', getenv('WORDPRESS_DB_PASSWORD') ?: 'wppass' );
+    define( 'DB_HOST', getenv('WORDPRESS_DB_HOST') ?: 'mysql-svc:3306' );
+    define( 'DB_CHARSET', 'utf8' );
+    define( 'DB_COLLATE', '' );
+    define( 'AUTH_KEY',         'ddj2c6979bd74a8609eadd8cc23b3119300cb58f' );
+    define( 'SECURE_AUTH_KEY',  '80627e1cdaaf070a42a4fd88e59e8a73e9ad9e5e' );
+    define( 'LOGGED_IN_KEY',    '45646e8dcaf1258d88ff60e7d0dd383c1ad3618s' );
+    define( 'NONCE_KEY',        'fb03d8f883f54b4dc46d2c68990287fa4fb6b050' );
+    define( 'AUTH_SALT',        '1d6d16f99641e860c543d24d895d13b04cc2b0b3' );
+    define( 'SECURE_AUTH_SALT', '8a215eef4e42d89079fb6bc94265329a215wd52e' );
+    define( 'LOGGED_IN_SALT',   '2fb03d8f883f54b4dceyd9ee69d3e0fdc732e115' );
+    define( 'NONCE_SALT',       '60e7d0dd383c1ad3618a767cb1b002b7d36f80e1' );
+    $table_prefix = 'wp_';
+    define( 'WP_DEBUG', false );
+    if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && strpos( $_SERVER['HTTP_X_FORWARDED_PROTO'], 'https' ) !== false ) {
+        $_SERVER['HTTPS'] = 'on';
+    }
+    if ( ! defined( 'ABSPATH' ) ) {
+        define( 'ABSPATH', __DIR__ . '/' );
+    }
+    require_once ABSPATH . 'wp-settings.php';
+
